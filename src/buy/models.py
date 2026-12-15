@@ -91,18 +91,29 @@ def fit_all(X_train, y_train, X_val, y_val) -> dict:
     return out
 
 
+PLAIN_NAMES = {"boosting": "gradient boosting", "neural_net": "the neural network"}
+
+
 def choose(val_results: dict) -> tuple[str, str]:
     """Return (name, one-sentence reason). Logistic wins unless another beats it by MIN_AUC_GAIN."""
     base = val_results["logistic"]["auc"]
     others = {k: v["auc"] for k, v in val_results.items() if k != "logistic"}
     name = max(others, key=others.get)
     gap = others[name] - base
+    label = PLAIN_NAMES[name][0].upper() + PLAIN_NAMES[name][1:]
+    bar = f"{MIN_AUC_GAIN:.3f}"
     if gap >= MIN_AUC_GAIN:
         return name, (
-            f"{name} beats logistic regression by {gap:.3f} validation AUC, "
-            f"at least the {MIN_AUC_GAIN} it needs to earn its extra complexity."
+            f"{label} beat logistic regression by {gap:.3f} on validation AUC, "
+            "enough to justify the extra complexity, so we kept it."
+        )
+    if gap <= 0:
+        return "logistic", (
+            f"{label} scored {-gap:.3f} lower than logistic regression on validation AUC, "
+            f"far from the {bar} gain needed to switch, so we kept the simpler "
+            "logistic regression."
         )
     return "logistic", (
-        f"The best other model ({name}) is only {gap:+.3f} validation AUC from logistic "
-        f"regression, short of the {MIN_AUC_GAIN} needed, so we keep the simpler, faster one."
+        f"{label} scored {gap:.3f} higher on validation AUC, short of the {bar} needed "
+        "to justify a harder-to-explain model, so we kept logistic regression."
     )

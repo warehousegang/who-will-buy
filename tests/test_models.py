@@ -50,3 +50,35 @@ def test_choose_keeps_logistic_on_small_gain():
         "neural_net": {"auc": 0.60},
     }
     assert choose(res)[0] == "logistic"
+
+
+def _res(other_auc, key="boosting"):
+    return {"logistic": {"auc": 0.70}, key: {"auc": other_auc}}
+
+
+def test_reason_when_other_model_is_lower():
+    name, reason = choose(_res(0.696))
+    assert name == "logistic"
+    assert reason == (
+        "Gradient boosting scored 0.004 lower than logistic regression on validation AUC, "
+        "far from the 0.010 gain needed to switch, so we kept the simpler logistic regression."
+    )
+
+
+def test_reason_when_other_model_is_higher_but_short():
+    name, reason = choose(_res(0.704, "neural_net"))
+    assert name == "logistic"
+    assert reason == (
+        "The neural network scored 0.004 higher on validation AUC, short of the 0.010 "
+        "needed to justify a harder-to-explain model, so we kept logistic regression."
+    )
+    assert "neural_net" not in reason
+
+
+def test_reason_when_other_model_clears_the_bar():
+    name, reason = choose(_res(0.715))
+    assert name == "boosting"
+    assert reason == (
+        "Gradient boosting beat logistic regression by 0.015 on validation AUC, "
+        "enough to justify the extra complexity, so we kept it."
+    )
