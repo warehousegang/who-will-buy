@@ -1,5 +1,6 @@
 import { BarChart } from "../charts/BarChart";
 import type { Results } from "../results";
+import { Takeaways } from "../Takeaways";
 import { Section } from "./Stub";
 
 const FAMILIES: Record<string, { name: string; how: string }> = {
@@ -22,12 +23,20 @@ export function Models({ results }: { results: Results }) {
   const entries = Object.entries(models.results);
   const label = (k: string) => FAMILIES[k]?.name ?? k;
   const bars = [
-    ...entries.map(([k, m]) => ({ label: label(k), value: m.test.auc })),
-    { label: roc.best_baseline.name, value: roc.best_baseline.auc },
+    ...entries.map(([k, m]) => {
+      const chosen = k === models.chosen;
+      return {
+        label: label(k),
+        value: m.test.auc,
+        color: chosen ? "var(--cyan)" : "var(--violet)",
+        emphasis: chosen,
+      };
+    }),
+    { label: roc.best_baseline.name, value: roc.best_baseline.auc, color: "var(--grey)" },
   ];
   return (
     <Section id="models" title="Three models">
-      <p>
+      <p className="lede">
         This section puts three kinds of model next to the simple rules and shows which one we kept.
         <em> AUC</em> scores how well a model ranks visitors above non-visitors (higher is better).
         The <em>Brier score</em> is the average squared gap between its probability and what
@@ -51,7 +60,12 @@ export function Models({ results }: { results: Results }) {
               <tr key={k} className={chosen ? "chosen" : undefined} aria-current={chosen || undefined}>
                 <td>
                   {label(k)}
-                  {chosen && " (kept)"}
+                  {chosen && (
+                    <>
+                      {" "}
+                      <span className="badge badge--chosen">kept</span>
+                    </>
+                  )}
                 </td>
                 <td>{FAMILIES[k]?.how ?? ""}</td>
                 <td>{m.val.auc.toFixed(3)}</td>
@@ -68,14 +82,10 @@ export function Models({ results }: { results: Results }) {
         held-out data by enough to give up the easier explanation.
       </p>
       <BarChart bars={bars} max={1} />
-      <p className="plain">
-        <strong>In plain English:</strong> we tried three ways of learning from the data and kept the
-        simplest one that was clearly good enough.
-      </p>
-      <p className="plain">
-        <strong>Why it matters for a sales team:</strong> a model you can explain is easier to trust
-        and to act on, so a fancier one must earn its place.
-      </p>
+      <Takeaways
+        plain="We tried three ways of learning from the data and kept the simplest one that was clearly good enough."
+        sales="A model you can explain is easier to trust and to act on, so a fancier one must earn its place."
+      />
     </Section>
   );
 }
