@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { SECTIONS, SUBTITLE, TITLE } from "./copy";
+import { Hero } from "./Hero";
+import { Toc } from "./Toc";
 import { isResults, type Results } from "./results";
 import { Baselines } from "./sections/Baselines";
 import { Calibration } from "./sections/Calibration";
@@ -43,28 +44,36 @@ export function App({ loader = defaultLoader }: { loader?: () => Promise<unknown
     );
   const { results } = state;
   return (
-    <main>
-      <header>
-        <h1>{TITLE}</h1>
-        <p className="subtitle">{SUBTITLE}</p>
-        <nav aria-label="Contents">
-          <ol>
-            {SECTIONS.map((s) => (
-              <li key={s.id}><a href={`#${s.id}`}>{s.title}</a></li>
-            ))}
-          </ol>
-        </nav>
-      </header>
-      <Intro results={results} />
-      <Baselines results={results} />
-      <Models results={results} />
-      <Leakage results={results} />
-      <Threshold results={results} />
-      <Roc results={results} />
-      <Calibration results={results} />
-      <Uncertainty results={results} />
-      <Confounding results={results} />
-      <Glossary results={results} />
-    </main>
+    <>
+      <Hero results={results} />
+      <div className="frame">
+        <Toc />
+        <main className="chapters">
+          <Intro results={results} />
+          <Baselines results={results} />
+          <Models results={results} />
+          <Leakage results={results} />
+          <Threshold results={results} />
+          <Roc results={results} />
+          <Calibration results={results} />
+          <Uncertainty results={results} />
+          <Confounding results={results} />
+          <Glossary results={results} />
+        </main>
+      </div>
+      <footer className="site-footer">
+        <p>
+          Data: Kevin Hillstrom's{" "}
+          <a href="https://blog.minethatdata.com/2008/03/minethatdata-e-mail-analytics-and-data.html">
+            MineThatData email challenge
+          </a>
+          .
+        </p>
+        <p>
+          Built by <a href="https://thomashoward.dev">Thomas Howard</a>'s agent swarm. Code on{" "}
+          <a href="https://github.com/warehousegang/who-will-buy">GitHub</a>.
+        </p>
+      </footer>
+    </>
   );
 }

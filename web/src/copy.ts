@@ -9,7 +9,8 @@
  *      "Why it matters for a sales team:" what a marketer would do with it.
  * 4. Every number comes from results.json, never typed into the text.
  */
-export const TITLE = "Who Will Buy?";
+export const EYEBROW = "A machine learning case study";
+export const TITLE ="Who Will Buy?";
 export const SUBTITLE = "Predicting who responds to a marketing email, with every step shown";
 
 export const SECTIONS = [
