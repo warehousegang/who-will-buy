@@ -37,7 +37,7 @@ export function Models({ results }: { results: Results }) {
   return (
     <Section id="models" title="Three models">
       <p className="lede">
-        This section puts three kinds of model next to the simple rules and shows which one we kept.
+        I trained three kinds of model, put them next to the simple rules, and kept the one I could defend.
         <em> AUC</em> scores how well a model ranks visitors above non-visitors (higher is better).
         The <em>Brier score</em> is the average squared gap between its probability and what
         happened (lower is better). <em>Validation</em> customers are used to choose; <em>test</em>{" "}
@@ -83,7 +83,7 @@ export function Models({ results }: { results: Results }) {
       </p>
       <BarChart bars={bars} max={1} />
       <Takeaways
-        plain="We tried three ways of learning from the data and kept the simplest one that was clearly good enough."
+        plain="I tried three ways of learning from the data and kept the simplest one that was clearly good enough."
         sales="A model you can explain is easier to trust and to act on, so a fancier one must earn its place."
       />
     </Section>

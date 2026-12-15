@@ -47,19 +47,23 @@ describe("Leakage", () => {
     expect(leaky.className).not.toContain("stat-value--pink");
   });
 
-  it("is keyboard operable: it is a focusable button", () => {
+  it("is keyboard operable: it is a focusable button that a key press activates", () => {
     render(<Leakage results={results} />);
     const toggle = screen.getByRole("switch");
     expect(toggle.tagName).toBe("BUTTON");
     toggle.focus();
     expect(document.activeElement).toBe(toggle);
+    // A native button turns Enter/Space into a click; jsdom does not, so we send the click.
+    fireEvent.keyDown(toggle, { key: "Enter" });
     fireEvent.click(toggle);
+    expect(screen.getByTestId("auc-leaky").className).toContain("stat-value--pink");
     expect(toggle.getAttribute("aria-checked")).toBe("true");
   });
 
   it("computes '1 in N visitors' from the fixture and explains why a small jump is dangerous", () => {
     render(<Leakage results={sample as unknown as Results} />);
-    const n = Math.round(sample.meta.conversion_rate / sample.meta.visit_rate);
+    const n = Math.round(sample.meta.visit_rate / sample.meta.conversion_rate);
+    expect(n).toBeGreaterThanOrEqual(1);
     const text = document.body.textContent ?? "";
     expect(text).toContain(`1 in ${n} visitors`);
     expect(text).toContain("Small jumps are the dangerous kind");

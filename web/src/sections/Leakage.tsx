@@ -10,12 +10,12 @@ export function Leakage({ results }: { results: Results }) {
   const { clean_auc, leaky_auc, flagged } = results.leakage;
   const { conversion_rate, visit_rate } = results.meta;
   const flag = flagged.spend_positive ?? "known only after the outcome";
-  const oneIn = Math.round(conversion_rate / visit_rate);
+  const oneIn = Math.round(visit_rate / conversion_rate);
   const diff = leaky_auc - clean_auc;
   return (
     <Section id="leakage" title="The leakage trap">
       <p className="lede">
-        This section shows how one bad column can make a model look better than it is.{" "}
+        One bad column can make a model look better than it is, so I check every input for it.{" "}
         <em>Leakage</em> is when the model sees information at training time that it won't have when
         it makes a real prediction.
       </p>
@@ -62,7 +62,7 @@ export function Leakage({ results }: { results: Results }) {
         Why is it a trap? Anyone who spent money must have visited the site. Only customers who
         bought have spend above zero, and they are about 1 in {oneIn} visitors. So the column gives
         away only part of the answer, and the jump is small. Small jumps are the dangerous kind,
-        because nobody questions them. That is why every input gets checked.
+        because nobody questions them. That is why I check every input before I trust a score.
       </p>
       <p>Two everyday examples:</p>
       <ul>

@@ -9,13 +9,13 @@ export function Baselines({ results }: { results: Results }) {
   return (
     <Section id="baselines" title="Bars to beat">
       <p className="lede">
-        This section shows the simple rules a model has to beat. A <em>baseline</em> is a simple rule
-        a model has to beat, or it isn't worth having.
+        Before training anything, I set the bar: simple rules any model has to beat. A{" "}
+        <em>baseline</em> is one of those rules. If a model can't beat it, it isn't worth having.
       </p>
       <p>
-        We score each rule with <em>AUC</em>, a number from 0 to 1 for how well it puts people who
+        I score each rule with <em>AUC</em>, a number from 0 to 1 for how well it puts people who
         visit ahead of people who don't. 0.5 is a coin flip and 1 is perfect. These scores come from
-        the test set, the customers we held back.
+        the test set, the customers I held back.
       </p>
       <BarChart bars={baselines.map((b) => ({ label: b.name, value: b.auc, color: "var(--grey)" }))} max={1} />
       <div className="card callout">
