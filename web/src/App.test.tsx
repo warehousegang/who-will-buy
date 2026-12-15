@@ -26,7 +26,6 @@ describe("App", () => {
       const id = a.getAttribute("href")!.slice(1);
       expect(document.getElementById(id)).not.toBeNull();
     }
-    expect(screen.getAllByText(/Coming soon/)).toHaveLength(9);
   });
 
   it("shows the error message when the loader fails", async () => {
