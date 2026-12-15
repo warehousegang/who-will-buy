@@ -9,8 +9,8 @@ export function Baselines({ results }: { results: Results }) {
   return (
     <Section id="baselines" title="Bars to beat">
       <p className="lede">
-        Before training anything, I set the bar: simple rules any model has to beat. A{" "}
-        <em>baseline</em> is one of those rules. If a model can't beat it, it isn't worth having.
+        Before training anything, I set the bar. A <em>baseline</em> is a simple rule a model has to
+        beat, or it isn't worth having.
       </p>
       <p>
         I score each rule with <em>AUC</em>, a number from 0 to 1 for how well it puts people who
