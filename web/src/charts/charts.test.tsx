@@ -130,4 +130,12 @@ describe("LineChart (restyled)", () => {
     expect(line.getAttribute("stroke-width")).toBe("2.5");
     expect(line.style.strokeDashoffset).toBe("0");
   });
+
+  it("rotates the diagonal label up to the right (negative angle)", () => {
+    render(<LineChart series={series} xLabel="x" yLabel="y" diagonal diagonalLabel="Perfect" />);
+    const text = Array.from(screen.getByRole("img").querySelectorAll("text")).find((t) => t.textContent === "Perfect")!;
+    const m = /rotate\((-?[\d.]+)\)/.exec(text.getAttribute("transform") ?? "");
+    expect(m).toBeTruthy();
+    expect(Number(m![1])).toBeLessThan(0);
+  });
 });

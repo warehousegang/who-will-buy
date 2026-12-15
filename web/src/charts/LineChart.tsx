@@ -26,7 +26,7 @@ const H = 320;
 const M = { l: 48, r: 12, t: 12, b: 40 };
 const sx = (x: number) => M.l + x * (W - M.l - M.r);
 const sy = (y: number) => H - M.b - y * (H - M.t - M.b);
-const DIAG_ANGLE = (Math.atan2(sy(0) - sy(1), sx(1) - sx(0)) * 180) / Math.PI;
+const DIAG_ANGLE = (Math.atan2(sy(1) - sy(0), sx(1) - sx(0)) * 180) / Math.PI;
 
 /** Line chart on a 0 to 1 square. Scales to its container through the viewBox. */
 export function LineChart({ series, xLabel, yLabel, diagonal, diagonalLabel, highlight, legend }: Props) {
