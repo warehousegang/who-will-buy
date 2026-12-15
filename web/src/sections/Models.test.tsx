@@ -40,7 +40,42 @@ describe("Models", () => {
     const svg = screen.getByRole("img");
     expect(svg.textContent).toContain(results.roc.best_baseline.name);
     expect(svg.textContent).toContain(results.models.results[keys[0]].test.auc.toFixed(2));
-    expect(text).toContain("In plain English:");
-    expect(text).toContain("Why it matters for a sales team:");
+    expect(text).toContain("In plain English");
+    expect(text).toContain("Why it matters for a sales team");
+  });
+
+  it("marks only the chosen model with a 'kept' badge", () => {
+    const { container } = render(<Models results={results} />);
+    const badges = container.querySelectorAll(".badge--chosen");
+    expect(badges).toHaveLength(1);
+    expect(badges[0].textContent).toBe("kept");
+    const row = within(screen.getByRole("table")).getAllByRole("row")[keys.indexOf(results.models.chosen) + 1];
+    expect(row.contains(badges[0])).toBe(true);
+    expect(document.body.textContent).not.toContain("(kept)");
+  });
+
+  it("uses plain model names, never the raw keys", () => {
+    render(<Models results={results} />);
+    const shown = (screen.getByRole("table").textContent ?? "") + (screen.getByRole("img").textContent ?? "");
+    expect(shown).not.toContain("neural_net");
+    expect(shown).not.toMatch(/logistic(?! regression)/);
+    expect(shown).not.toMatch(/(?<!Gradient )boosting/);
+    expect(shown).toContain("Logistic regression");
+    expect(shown).toContain("Gradient boosting");
+    expect(shown).toContain("Neural network");
+  });
+
+  it("colours the chosen bar cyan, the others violet and the baseline grey", () => {
+    const { container } = render(<Models results={results} />);
+    const colors = [...container.querySelectorAll("linearGradient")].map(
+      (g) => (g.querySelector("stop") as SVGElement | null)?.style.stopColor,
+    );
+    const expected = [...keys.map((k) => (k === results.models.chosen ? "var(--cyan)" : "var(--violet)")), "var(--grey)"];
+    expect(colors).toEqual(expected);
+  });
+
+  it("opens with a lede", () => {
+    const { container } = render(<Models results={results} />);
+    expect(container.querySelector("section > .lede")).toBeTruthy();
   });
 });
