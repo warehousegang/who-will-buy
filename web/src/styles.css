@@ -47,12 +47,16 @@ em { color: var(--text); }
 
 /* Hero */
 .hero {
+  position: relative; isolation: isolate;
   padding: 4rem 1rem 2.5rem; text-align: center;
+  background-color: var(--ink);
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
     radial-gradient(60% 80% at 50% 0%, rgba(62, 224, 208, 0.14), transparent 70%),
     linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 2.5rem,
     linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 2.5rem 100%;
-  background-color: var(--ink);
   -webkit-mask-image: linear-gradient(#000 70%, transparent);
   mask-image: linear-gradient(#000 70%, transparent);
 }
