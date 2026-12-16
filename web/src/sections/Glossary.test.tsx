@@ -8,22 +8,24 @@ import { Glossary } from "./Glossary";
 afterEach(cleanup);
 
 describe("Glossary", () => {
-  it("has all 21 terms in alphabetical order, each linking to a real section", () => {
-    render(<Glossary results={sample as unknown as Results} />);
-    const terms = Array.from(document.querySelectorAll("dt"));
-    expect(terms).toHaveLength(21);
-    const names = terms.map((t) => t.textContent!);
+  it("has 21 cards in alphabetical order, each linking to a real section", () => {
+    const { container } = render(<Glossary results={sample as unknown as Results} />);
+    expect(container.querySelector(".term-grid")).toBeTruthy();
+    const cards = container.querySelectorAll(".term-grid > .card");
+    expect(cards).toHaveLength(21);
+    const names = Array.from(cards).map((c) => c.querySelector(".term")!.textContent!);
     expect(names[0]).toBe("AUC");
     expect(names[20]).toBe("validation set");
     const sorted = [...names].sort((a, b) => a.toLowerCase().localeCompare(b.toLowerCase()));
     expect(names).toEqual(sorted);
-    const ids = new Set(SECTIONS.map((s) => s.id));
+    const ids = new Set<string>(SECTIONS.map((s) => s.id));
     const links = screen.getAllByRole("link");
     expect(links).toHaveLength(21);
     for (const a of links) {
-      const id = a.getAttribute("href")!.slice(1);
-      expect(ids.has(id as (typeof SECTIONS)[number]["id"])).toBe(true);
+      expect(a.textContent).toBe("See section →");
+      expect(ids.has(a.getAttribute("href")!.slice(1))).toBe(true);
     }
-    for (const dd of document.querySelectorAll("dd")) expect(dd.textContent!.length).toBeGreaterThan(10);
+    for (const c of cards) expect(c.querySelector("p.meaning")!.textContent!.length).toBeGreaterThan(10);
+    expect(container.textContent).not.toMatch(/\b(I|we|our|us)\b/);
   });
 });
