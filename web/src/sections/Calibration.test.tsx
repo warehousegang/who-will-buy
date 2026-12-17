@@ -65,6 +65,9 @@ describe("Calibration", () => {
     expect(label()).toContain("Platt model");
     expect(screen.getByRole("button", { name: "Platt" }).getAttribute("aria-pressed")).toBe("true");
     expect(screen.getByRole("button", { name: "Raw" }).getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(screen.getByRole("button", { name: "Isotonic" }));
+    expect(label()).toContain("Isotonic");
+    expect(screen.getByRole("button", { name: "Isotonic" }).getAttribute("aria-pressed")).toBe("true");
   });
 
   it("shows three Brier stat tiles with the kept one badged, and no raw keys", () => {

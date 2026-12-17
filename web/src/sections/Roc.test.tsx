@@ -33,6 +33,8 @@ describe("Roc", () => {
     render(<Roc results={results} />);
     expect(screen.getByText("coin flip")).toBeTruthy();
     for (const m of models) expect(document.body.textContent).toContain(`AUC ${results.roc[m].auc.toFixed(2)}`);
+    const names: Record<string, string> = { logistic: "Logistic regression", boosting: "Gradient boosting", neural_net: "Neural network" };
+    for (const m of models) expect(document.body.textContent).toContain(`${names[m]}: AUC ${results.roc[m].auc.toFixed(2)}`);
   });
 
   it("puts the two cautions in two cards, with rare_event numbers, and ends with takeaways", () => {
@@ -47,5 +49,7 @@ describe("Roc", () => {
     expect(text).toContain("In plain English");
     expect(text).toContain("Why it matters for a sales team");
     expect(text).not.toMatch(/\b(we|us|our)\b/i);
+    expect(text).toMatch(/ranking/);
+    expect(text).toMatch(/calibration/);
   });
 });
