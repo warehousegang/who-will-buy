@@ -30,6 +30,7 @@ describe("Confounding", () => {
     expect(label).toContain("the right answer (randomized test)");
     expect(svg.querySelectorAll("rect.bar").length).toBe(4);
     expect(svg.querySelectorAll("rect.band").length).toBe(1);
+    expect(svg.querySelectorAll("line.errbar").length).toBe(4);
     expect(svg.textContent).toContain("the right answer (randomized test)");
     const c = results.confounding;
     for (const k of ["true", "naive", "stratified", "ipw"] as const) {
