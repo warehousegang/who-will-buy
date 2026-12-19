@@ -52,8 +52,8 @@ describe("App", () => {
     await screen.findByRole("navigation", { name: "Contents" });
     expect(document.body.textContent).toContain("47 customers");
     expect(document.body.textContent).toContain("25.5%");
-    expect(document.body.textContent).toContain("In plain English:");
-    expect(document.body.textContent).toContain("Why it matters for a sales team:");
+    expect(document.body.textContent).toContain("In plain English");
+    expect(document.body.textContent).toContain("Why it matters for a sales team");
   });
 });
 
